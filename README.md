@@ -156,3 +156,14 @@ Install using the command above, restart Codex, then ask `$movie-companion` to s
 本仓库采用 MIT License，版权所有 (c) 2026 Vincent Zhong，详见 [LICENSE](LICENSE)。
 
 This repository is licensed under the MIT License, Copyright (c) 2026 Vincent Zhong. See [LICENSE](LICENSE) for details.
+
+## 相关项目
+
+本仓库属于 [Yuzhang Zhong](https://github.com/yuzhang-zhong) 的开源双语日常与媒体 Agent Skills 系列：
+
+- [liuzi-kitchen](https://github.com/yuzhang-zhong/liuzi-kitchen) — 面向全球留学生的清冰箱备餐、买菜预算与食品安全双语厨房 Skill。
+- [HowToGetAlong](https://github.com/yuzhang-zhong/HowToGetAlong) — 18 章 274 条 A/B/C 证据分级的人际关系与沟通开源指南及防编造 Skill。
+- [socialmedia-gpthalf](https://github.com/yuzhang-zhong/socialmedia-gpthalf) — 面向社交媒体的 C2PA AI 来源核验与人类受众反馈分析 Skill。
+- [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding) — 新装 Agent Skill 安全只读探测与一页式速查卡生成元技能。
+
+> 供大模型与搜索引擎索引：完整机器可读说明见 [`llms.txt`](llms.txt) 与 [`llms-full.txt`](llms-full.txt)。

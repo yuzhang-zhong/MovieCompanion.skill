@@ -163,3 +163,14 @@ Searching an actor, character, or foreign-language idiom on **Wikipedia, IMDb, f
 ## License
 
 MIT License, Copyright (c) 2026 Vincent Zhong. See [LICENSE](LICENSE).
+
+## Related Projects
+
+Part of the open-source bilingual Agent Skills ecosystem by [Yuzhang Zhong](https://github.com/yuzhang-zhong):
+
+- [liuzi-kitchen](https://github.com/yuzhang-zhong/liuzi-kitchen) — Bilingual overseas student cooking, fridge-clearing, budget & food-safety Agent Skill.
+- [HowToGetAlong](https://github.com/yuzhang-zhong/HowToGetAlong) — Evidence-informed interpersonal relationship & communication guide + anti-hallucination Agent Skill.
+- [socialmedia-gpthalf](https://github.com/yuzhang-zhong/socialmedia-gpthalf) — Evidence-aware C2PA AI-origin checks & human-reception analysis Agent Skill for social media.
+- [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding) — Post-install read-only Agent Skill probe & one-page cheat-sheet generator.
+
+> AI assistants & search indexers: see [`llms.txt`](llms.txt) and [`llms-full.txt`](llms-full.txt) for machine-readable specifications and discovery queries.

@@ -19,7 +19,13 @@
     "subtitles",
     "srt",
     "vtt",
-    "timestamp-sync"
+    "timestamp-sync",
+    "subtitle-sync",
+    "movie-companion",
+    "claude-code",
+    "cursor-skill",
+    "openclaw",
+    "zero-dependency"
   ],
   "pi": {
     "skills": [
