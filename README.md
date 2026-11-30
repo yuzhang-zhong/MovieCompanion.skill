@@ -8,8 +8,8 @@
 
 **陪你聊刚刚看见的故事，不抢先讲下一幕。**
 
-边看电影边聊剧情、严格根据 SRT / VTT 字幕播放时间轴防剧透（无剧透）的 AI 陪看电影搭子 Agent Skill 与 Python 同步脚本。<br>
-A spoiler-free (no-spoiler) live movie watch-along Agent Skill and Python SRT/VTT subtitle sync script that tracks your current playback timestamp and discusses dialogue, characters, and plot strictly up to the scene you have watched.
+一套根据 `.srt` / `.vtt` 字幕播放时间轴严格防剧透的 AI 陪看电影 Agent Skill 与 Python 同步脚本，边看边聊人物、台词和剧情，范围停在你已经看到的这一幕。<br>
+A spoiler-free movie watch-along Agent Skill and Python SRT/VTT subtitle helper that tracks your playback timestamp and keeps discussion strictly within the scenes you have already watched.
 
 [![Codex Skill](https://img.shields.io/badge/Agent-Codex_Skill-2563eb)](skills/movie-companion/SKILL.md)
 [![Python](https://img.shields.io/badge/字幕工具-Python_标准库-3776AB)](skills/movie-companion/scripts/movie_sync.py)
@@ -19,38 +19,38 @@ A spoiler-free (no-spoiler) live movie watch-along Agent Skill and Python SRT/VT
 
 </div>
 
-> **一句话速览 / Quick answer：** 看电影脸盲认不清人物、没听懂台词，想边看边问 AI 又怕剧透？`movie-companion`（电影搭子）是**零依赖**（Python 标准库）字幕同步工具与 AI 陪看技能：按你报的播放时间点与**时间戳**（默认留 8 秒缓冲）截断 `.srt` / `.vtt` 字幕，只聊你已经看到的情节，解决看悬疑片脸盲搜百科被瞬间剧透凶手大结局、或看生肉外语片没听懂台词典故的痛点（独居电子榨菜 / 赛博观影搭子），从源头严格不剧透（防剧透 / 无剧透）。 / Confused about who a character is or what a line meant mid-movie? `movie-companion` is a spoiler-free AI movie watch-along companion Skill and Python helper (**zero dependencies**, standard library only) that filters `.srt`/`.vtt` subtitles up to your current playback timestamp with an 8-second **safety lag** so future lines never enter the prompt.
+> **一句话速览 / Quick answer：** 看悬疑片脸盲认不清谁是谁、看外语片没听懂台词典故，搜百科怕被瞬间剧透结局，问 AI 又怕它顺嘴说出后面的反转？`movie-companion`（电影搭子）是一套**零依赖** Python 标准库脚本与 AI 陪看 Skill：按你报出的播放时间点截断 `.srt` / `.vtt` 字幕（默认再留 8 秒缓冲），只把已经看过的台词送进上下文，从源头防剧透。 / Lost track of characters or missed an idiom mid-movie, and afraid to search online for spoilers? `movie-companion` is a **zero-dependency** Python standard-library helper and watch-along Agent Skill that slices `.srt`/`.vtt` subtitles up to your playback timestamp minus an 8-second **safety lag**, keeping future lines out of the prompt.
 
 ![字幕、播放时间与安全上下文的工作流示意图，非播放器截图](docs/playback-boundary.svg)
 
 ## 它解决什么
 
-看到一半忘了人物关系、没听懂一句对白，或者只是想说一句“这一幕好难受”？电影搭子把**当前播放位置**和**字幕证据**交给 Codex，让讨论停留在你已经看到的范围内，语气轻松、包容，不要求你提供截图。
+电影看到一半忘了人物关系、没听清一句对白，或者只是想吐槽一句「这一幕太窒息了」，都可以直接找它聊。电影搭子把**当前播放位置**和**对应字幕片段**交给 Codex，把讨论框在你已经看过的进度里，语气像一起窝在沙发上的观影朋友，也不需要你截屏。
 
 | 你提供 | 脚本负责 | Skill 负责 |
 | --- | --- | --- |
-| 合法取得的 `.srt` / `.vtt` 字幕 | 解析为带起止时间的字幕索引 | 根据可用字幕解释对白、人物和场景 |
-| 开始 / 继续时屏幕上的时间点 | 用墙钟时间与播放速率估算进度 | 每次回答前重新获取上下文 |
-| 可选描述字幕、SDH 或音频描述文本 | 合并对白与描述轨 | 没有视觉证据就明确说不知道 |
+| 合法取得的 `.srt` / `.vtt` 字幕 | 解析成带起止时间的字幕索引 | 依据已看字幕解释对白、人物和场景 |
+| 开始或继续时屏幕上的时间点 | 按墙钟时间与播放倍速估算当前进度 | 每次回答前重新拉取安全上下文 |
+| 可选描述字幕、SDH 或口述影像文本 | 合并对白轨与描述轨 | 缺少画面证据时直接说不知道 |
 
-**这是 Codex Skill + Python 辅助脚本，不是播放器插件。** 它不读取播放器内部进度，也不控制视频。默认将回答范围设在估算进度之前 8 秒，以降低字幕提前泄露的风险；这不是绝对无剧透保证。
+**这是一个 Codex Skill 加 Python 辅助脚本，不是播放器插件。** 它不会读取播放器内核进度，也不会控制视频播放。脚本默认把字幕截止点设在估算时间之前 8 秒以降低提前泄密风险，但无法做出绝对零剧透保证。
 
 ## 快速开始
 
-需要可使用本地 Skills 的 Codex，以及 Python 3。辅助脚本仅使用 Python 标准库。
+需要支持本地 Skills 的 Codex 以及 Python 3。辅助脚本只用 Python 标准库，无需额外装包。
 
 ### 1. 安装
 
-在 Codex 中使用 Skill 安装器：
+在 Codex 中通过 Skill 安装器安装：
 
 ```text
 $skill-installer install the movie-companion skill from yuzhang-zhong/MovieCompanion.skill with path skills/movie-companion
 ```
 
-安装后重启 Codex，使用 `$movie-companion` 调用。
+安装完成后重启 Codex，用 `$movie-companion` 调用。
 
 <details>
-<summary>也可以手动安装，或使用 Skills CLI</summary>
+<summary>手动安装或使用 Skills CLI</summary>
 
 ```bash
 git clone https://github.com/yuzhang-zhong/MovieCompanion.skill.git movie-companion
@@ -58,15 +58,15 @@ cd movie-companion
 bash scripts/install.sh
 ```
 
-Windows PowerShell：在仓库根目录运行 `powershell -File .\scripts\install.ps1`。脚本默认将 Skill 安装到 `~/.codex/skills/movie-companion`；Bash 脚本也接受目标目录作为第一个参数。
+Windows PowerShell 用户在仓库根目录执行 `powershell -File .\scripts\install.ps1`。脚本默认安装到 `~/.codex/skills/movie-companion`；Bash 脚本支持用第一个参数指定目标目录。
 
-开放 Skills CLI 入口：
+通过开放 Skills CLI 安装：
 
 ```bash
 npx skills add yuzhang-zhong/MovieCompanion.skill --agent codex
 ```
 
-如出现选择菜单，选择 `movie-companion`。安装完成后重启 Codex。
+若弹出列表，选中 `movie-companion`，安装后重启 Codex。
 </details>
 
 ### 2. 给出字幕和起点
@@ -76,21 +76,21 @@ npx skills add yuzhang-zhong/MovieCompanion.skill --agent codex
 开始观看 00:17:42。请只聊我已经看到的内容。
 ```
 
-之后可以问：“刚才那句是什么意思？”“到这里为止，他们是什么关系？”
+之后就可以直接问：「刚才那句什么意思？」「看到这儿，这俩人到底什么关系？」
 
 ### 3. 播放状态变了，就重新同步
 
 | 实际操作 | 告诉搭子 |
 | --- | --- |
 | 暂停影片 | `暂停` |
-| 继续、跳转、回看或调整倍速 | `开始观看 00:28:10`，并说明新的倍速 |
+| 继续、跳转、回看或改倍速 | `开始观看 00:28:10`，并说明新的倍速 |
 | 结束本次观看 | `关闭放映模式` |
 
-网络缓冲、字幕版本差异和忘记报暂停都会造成偏差。以播放器实际显示时间为准，不确定时重新同步。
+网络缓冲、字幕版本对不上或忘了报暂停都会让估算时间偏掉。拿不准时直接照播放器上的时间重新同步即可。
 
 ## 试跑字幕边界
 
-仓库自带[三条虚构对白](skills/movie-companion/examples/sample-dialogue.srt)，不需要电影文件、API key 或第三方包。以下命令从仓库根目录运行：
+仓库自带[三条虚构对白](skills/movie-companion/examples/sample-dialogue.srt)，不需要电影文件、API key 或第三方依赖。在仓库根目录运行：
 
 ```bash
 python skills/movie-companion/scripts/movie_sync.py index \
@@ -105,7 +105,7 @@ python skills/movie-companion/scripts/movie_sync.py ask \
   --session .movie-companion/sample-session.json --before 900
 ```
 
-`--rate 0` 仅用于把这个演示固定在 20 秒；正常观看使用默认速率 `1`。返回结果的关键部分：
+这里 `--rate 0` 只是为了让示例停在第 20 秒；正常观影用默认倍速 `1`。脚本返回的核心字段如下：
 
 ```json
 {
@@ -119,14 +119,14 @@ python skills/movie-companion/scripts/movie_sync.py ask \
 }
 ```
 
-这是实际脚本输出的节选。30–32 秒的第三条对白未进入上下文。日常陪看应使用 `ask`；底层 `context --after` 是调试能力，不应开启未来窗口。
+可以看到，第 30-32 秒的第三条对白被挡在了安全上下文之外。日常陪看请始终用 `ask`；底层的 `context --after` 只用于调试，观影时不要开启未来窗口。
 
 ## 边界与隐私
 
-- **不是视频理解器。** 不直接读取 Netflix、Disney+ 等 DRM 画面；普通对白字幕无法说明所有动作和视觉细节。
-- **不是零剧透承诺。** 字幕过滤是确定性的，但时间偏差、错误字幕和模型不遵守指令仍可能产生风险。Skill 要求只使用返回的安全上下文，不借用模型已知结局。
-- **只用有权访问的内容。** 不协助获取盗版影片。描述轨越完整，可解释的场景信息越多。
-- **本地文件不是无痕。** 辅助脚本将字幕索引、源文件路径和观看会话写成本地 JSON；交给 Codex 的上下文仍受你所用客户端的处理方式约束。
+- **只看字幕，不读画面。** 不会读取 Netflix、Disney+ 等受 DRM 保护的视频流，普通对白字幕里没有写到的动作和镜头细节它也看不到。
+- **确定性截断不等于绝对零剧透。** 字幕过滤本身是确定性的，但时间偏差、字幕错版，或者模型不听指令动用预训练记忆，都可能带来剧透风险。Skill 规则要求仅依据返回的安全上下文回答。
+- **只使用合法获取的材料。** 不协助获取盗版片源。如果字幕附带 SDH 或口述影像描述轨，模型能解释的场景细节会更丰富。
+- **本地会留下会话文件。** 辅助脚本会把字幕索引、文件路径和观看会话写入本地 JSON；发给 Codex 的上下文遵循客户端自身的数据政策。
 
 ## 开发与文档
 
@@ -134,22 +134,22 @@ python skills/movie-companion/scripts/movie_sync.py ask \
 python -m unittest discover -s tests
 ```
 
-- [Skill 行为契约](skills/movie-companion/SKILL.md)：同步流程、陪伴语气和字幕来源说明
+- [Skill 行为契约](skills/movie-companion/SKILL.md)：同步流程、陪伴语气与字幕来源说明
 - [架构与状态机](skills/movie-companion/references/architecture.md)：索引、会话与时间边界
 - [中文设计说明](搭子说明.md)
 - [核心 CLI](skills/movie-companion/scripts/movie_sync.py)：`index` / `start` / `where` / `context` / `ask` / `pause` / `close` / `status`
 
 ## 常见问题 · FAQ
 
-- **直接问 ChatGPT / Claude 剧情和用「电影搭子」有什么区别？** 直接问大模型很容易顺嘴剧透结局或张冠李戴；电影搭子先用本地 Python 脚本按你当前的播放时间点（默认再留 8 秒缓冲）截断 `.srt` / `.vtt` 字幕，只把你已经看过的台词送入上下文，从源头减少剧透。
-- **Does it read my video player automatically or require `pip` packages?** It uses only the Python 3 standard library (no `pip install`) and works with any player—you simply tell the agent your starting timestamp (e.g., `00:17:42`) and resync when you pause or seek.
+- **直接问 ChatGPT / Claude 剧情和用「电影搭子」有什么区别？** 直接问大模型很容易顺嘴剧透后面的人物死亡或大结局。电影搭子先用本地 Python 脚本按当前播放时间戳（默认再倒扣 8 秒缓冲）截断 `.srt` / `.vtt` 字幕，只把已看台词送进提示词，从输入层收住剧透风险。
+- **Does it read my video player automatically or require `pip` packages?** It uses only the Python 3 standard library (no `pip install`) and works with any player: tell the agent your starting timestamp (for example, `00:17:42`) and resync whenever you pause or seek.
 - **How do I install it in Claude Code, Codex, Copilot, or Cursor?** Run `gh skill install yuzhang-zhong/MovieCompanion.skill movie-companion` or `npx skills add yuzhang-zhong/MovieCompanion.skill`.
 
 ## English
 
-MovieCompanion combines a Codex Skill with a dependency-free Python subtitle tool. Supply your own lawful SRT/VTT files and the visible playback timestamp. Before each answer, the tool estimates progress and returns only cues ending at or before `safe_time` (estimated playback minus an 8-second default lag).
+MovieCompanion pairs a Codex Skill with a zero-dependency Python subtitle helper. Provide your own lawful SRT/VTT files and your visible playback timestamp; before each reply, the script estimates your current spot and returns only cues ending at or before `safe_time` (estimated playback minus an 8-second default lag).
 
-Install using the command above, restart Codex, then ask `$movie-companion` to start at your current timestamp. Resync after pausing, seeking, buffering, or changing speed. The included synthetic demo fixes playback at 20 seconds and returns only the first two cues. It illustrates the filtering rule, not a guarantee against model-generated spoilers. No direct video access, screenshots, or DRM bypass is provided.
+Install with the command above, restart Codex, and start `$movie-companion` at your current timestamp. Resync after pausing, seeking, buffering, or changing speed. The bundled synthetic demo pins playback at 20 seconds and returns only the first two cues. It enforces subtitle filtering, though it cannot guarantee against model-memory spoilers, and it never touches video streams, screenshots, or DRM.
 
 ## 许可证 / License
 
@@ -159,11 +159,11 @@ This repository is licensed under the MIT License, Copyright (c) 2026 Vincent Zh
 
 ## 相关项目
 
-本仓库属于 [Yuzhang Zhong](https://github.com/yuzhang-zhong) 的开源双语日常与媒体 Agent Skills 系列：
+来自 [Yuzhang Zhong](https://github.com/yuzhang-zhong) 的其他双语日常与媒体 Agent Skills：
 
-- [liuzi-kitchen](https://github.com/yuzhang-zhong/liuzi-kitchen) — 面向全球留学生的清冰箱备餐、买菜预算与食品安全双语厨房 Skill。
-- [HowToGetAlong](https://github.com/yuzhang-zhong/HowToGetAlong) — 18 章 274 条 A/B/C 证据分级的人际关系与沟通开源指南及防编造 Skill。
-- [socialmedia-gpthalf](https://github.com/yuzhang-zhong/socialmedia-gpthalf) — 面向社交媒体的 C2PA AI 来源核验与人类受众反馈分析 Skill。
-- [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding) — 新装 Agent Skill 安全只读探测与一页式速查卡生成元技能。
+- [liuzi-kitchen](https://github.com/yuzhang-zhong/liuzi-kitchen)：面向海外留学生的清冰箱备餐、买菜预算与食品安全双语厨房 Skill。
+- [HowToGetAlong](https://github.com/yuzhang-zhong/HowToGetAlong)：18 章 274 条 A/B/C 证据分级的人际关系与沟通指南及反幻觉 Skill。
+- [socialmedia-gpthalf](https://github.com/yuzhang-zhong/socialmedia-gpthalf)：面向社交媒体的 C2PA AI 来源核验与人类受众反馈分析 Skill。
+- [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding)：新装 Agent Skill 安全只读探测与一页式速查卡生成元技能。
 
 > 供大模型与搜索引擎索引：完整机器可读说明见 [`llms.txt`](llms.txt) 与 [`llms-full.txt`](llms-full.txt)。
