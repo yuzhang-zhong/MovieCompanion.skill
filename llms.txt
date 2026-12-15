@@ -23,3 +23,8 @@ A buffer reduces exposure to future dialogue. Subtitle timing errors and knowled
 - [How can I test the Python filter?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#test)
 - [What changes when I rewind?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#rewind)
 - [How does 1.5× playback change the estimate?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#speed)
+
+## Interactive example
+
+- [Which lines can the assistant see?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#exhibit) Move the playhead through a fictional scene. With an eight-second safety gap, only subtitles that have already ended by the cutoff are eligible.
+- [Source for the example](https://github.com/yuzhang-zhong/MovieCompanion.skill/blob/d477ca05558bbb4cdbb15f279f36c7f36251b0e4/skills/movie-companion/scripts/movie_sync.py)
