@@ -25,7 +25,7 @@ MovieCompanion is built to feel like a friend watching on the sofa with you. Giv
 
 This is a Codex Skill paired with a Python helper, not a media player plugin. It never reads your player's internal state or controls playback. The 8-second buffer cuts down on early subtitle leaks, though it is a practical safeguard rather than an absolute zero-spoiler guarantee. If you also provide SDH or audio-description subtitles, the companion can reference those cues too, and it says plainly when visual detail is missing.
 
-[How much dialogue can an AI see 20 seconds into a film?](https://yuzhang-zhong.github.io/MovieCompanion.skill/)
+[Test the subtitle cutoff](https://yuzhang-zhong.github.io/MovieCompanion.skill/#exhibit) · [Try a paused scene](https://yuzhang-zhong.github.io/MovieCompanion.skill/#start)
 
 [Does a subtitle that crosses the cutoff count?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#cutoff) At 00:00:20 with the default eight-second lag, an SRT or VTT cue ending at 00:00:12 qualifies. A cue running from 00:00:11 to 00:00:13 stays out of the usual watch-along context. The end time decides.
 
