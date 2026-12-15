@@ -18,11 +18,11 @@ A buffer reduces exposure to future dialogue. Subtitle timing errors and knowled
 
 ## What the assistant has seen
 
-- [Can I ask about a scene without sharing the whole film?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#context)
-- [Does a subtitle that crosses the cutoff count?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#cutoff)
-- [How can I test the Python filter?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#test)
-- [What changes when I rewind?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#rewind)
-- [How does 1.5× playback change the estimate?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#speed)
+- [Can I ask about one line without sharing the whole script?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#context)
+- [Which subtitle lines are safe to include?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#cutoff)
+- [How can I verify the filter locally before asking an assistant?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#test)
+- [Will rewinding remove spoilers from an existing chat?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#rewind)
+- [How do I compensate for early subtitles or faster playback?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#speed)
 
 ## Interactive example
 
