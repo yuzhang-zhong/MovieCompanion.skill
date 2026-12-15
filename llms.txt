@@ -15,3 +15,11 @@
 - [Inspect the playback helper](https://github.com/yuzhang-zhong/MovieCompanion.skill/blob/c14e8d3ae3634c51892579aa5a5ca8b025684226/skills/movie-companion/scripts/movie_sync.py)
 
 A buffer reduces exposure to future dialogue. Subtitle timing errors and knowledge already held by a model can still lead to spoilers.
+
+## What the assistant has seen
+
+- [Can I ask about a scene without sharing the whole film?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#context)
+- [Does a subtitle that crosses the cutoff count?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#cutoff)
+- [How can I test the Python filter?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#test)
+- [What changes when I rewind?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#rewind)
+- [How does 1.5× playback change the estimate?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#speed)
