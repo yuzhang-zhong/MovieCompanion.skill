@@ -5,8 +5,8 @@
 
 ## Guides
 
-- [How much dialogue can an AI see 20 seconds into a film?](https://yuzhang-zhong.github.io/MovieCompanion.skill/en/)
-- [电影放到第 20 秒，AI 陪看能读到哪句字幕？](https://yuzhang-zhong.github.io/MovieCompanion.skill/)
+- [How much dialogue can an AI see 20 seconds into a film?](https://yuzhang-zhong.github.io/MovieCompanion.skill/)
+- [电影放到第 20 秒，AI 陪看能读到哪句字幕？](https://yuzhang-zhong.github.io/MovieCompanion.skill/zh/)
 - [GitHub README](https://github.com/yuzhang-zhong/MovieCompanion.skill#readme)
 
 ## Sources
