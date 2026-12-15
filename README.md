@@ -26,6 +26,8 @@
 
 [电影放到第 20 秒，AI 陪看能读到哪句字幕？](https://yuzhang-zhong.github.io/MovieCompanion.skill/zh/)
 
+[一条字幕跨过安全时间算哪边？](https://yuzhang-zhong.github.io/MovieCompanion.skill/zh/#cutoff) 播放到第 20 秒，默认留 8 秒余量。第 12 秒结束的字幕可以进入；从第 11 秒持续到第 13 秒的字幕先不传。判断看结束时间。
+
 ## 快速开始
 
 需要支持本地 Skills 的 Codex 以及 Python 3。辅助脚本只用 Python 标准库，无需额外装包。

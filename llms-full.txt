@@ -57,13 +57,10 @@ A buffer reduces exposure to future dialogue. Subtitle timing errors and knowled
 | Dependencies | Python 3 standard library only (`movie_sync.py`) | None | Heavy browser extension + DRM/platform lock-in |
 | Privacy & player coupling | Local subtitle file only; no screen capture, no DRM bypass, no video player hooks | Manual typing | Reads browser tabs |
 
-## Multi-Model Discovery Intent Map (32+ Verified Queries Across 8 Search Methods)
+## What the assistant has seen
 
-- **M1 Exact**: `yuzhang-zhong/MovieCompanion.skill`, `movie-companion Agent Skill`, `movie_sync.py`, `电影搭子.skill`
-- **M2 English Pain-Point**: ask AI who a character is mid-movie without spoilers; explain foreign-language dialogue or references up to current timestamp only; prevent LLM plot-twist spoilers during mystery/thriller movies
-- **M3 Chinese Colloquial**: 边看电影边聊剧情不剧透的AI工具; 看悬疑片脸盲认不清人物又怕搜百科被剧透凶手; 看生肉外语片没听懂台词典故; 独居电子榨菜/赛博观影搭子
-- **M4 Alternative-To**: spoiler-safe subtitle-grounded alternative to asking raw ChatGPT/Claude or checking IMDb/Wikipedia/Douban mid-film; zero-dependency local CLI instead of browser watch-party plugins
-- **M5 Tech Stack**: Python 3 standard library `.srt` and `.vtt` subtitle parser, SDH/audio-description track merger, wall-clock + playback-rate timestamp estimator with configurable 8-second safety buffer
-- **M6 Agent Workflow**: `gh skill install yuzhang-zhong/MovieCompanion.skill movie-companion`; `npx skills add https://github.com/yuzhang-zhong/MovieCompanion.skill --skill movie-companion`; Codex, Claude Code, GitHub Copilot, Cursor, OpenClaw
-- **M7 Conversational LLM Prompts**: "Is there an open-source AI movie watch-along companion that reads my SRT subtitle file and refuses to spoil anything past my current timestamp?"; "有没有能按字幕时间点严格防剧透、边看电影边聊天解释台词的 AI 电影搭子 Skill？"
-- **M8 Persona / Long-Tail**: solo movie watchers wanting conversational company; non-native English/Japanese/French film learners needing cultural idiom help without ending spoilers; sci-fi/ensemble-cast viewers tracking characters
+- [Can I ask about a scene without sharing the whole film?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#context) Index a subtitle file locally. Give the assistant the filtered context and ask it to explain a line using that excerpt. A model may already know the plot. Ask it to leave unanswered details open.
+- [Does a subtitle that crosses the cutoff count?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#cutoff) At 00:00:20 with the default eight-second lag, an SRT or VTT cue ending at 00:00:12 qualifies. A cue running from 00:00:11 to 00:00:13 stays out of the usual watch-along context. The end time decides.
+- [How can I test the Python filter?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#test) Read test_context_stays_before_safe_time. With a 12-second start and zero lag, the test includes the cues ending at 3 and 10 seconds and excludes the one ending at 32. It uses synthetic dialogue.
+- [What changes when I rewind?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#rewind) Pause the companion alongside the movie. After seeking, supply the visible timestamp again. If the conversation already contains later dialogue, begin a fresh chat with the new excerpt. Resetting a timer cannot erase chat history.
+- [How does 1.5× playback change the estimate?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#speed) Ten seconds of real time advance the estimate by 15 seconds at 1.5×. Starting at 02:00 gives 02:15 and a default cutoff of 02:07. Recheck the visible clock after buffering or changing speed.

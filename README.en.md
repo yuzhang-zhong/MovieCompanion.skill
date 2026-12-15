@@ -27,6 +27,8 @@ This is a Codex Skill paired with a Python helper, not a media player plugin. It
 
 [How much dialogue can an AI see 20 seconds into a film?](https://yuzhang-zhong.github.io/MovieCompanion.skill/)
 
+[Does a subtitle that crosses the cutoff count?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#cutoff) At 00:00:20 with the default eight-second lag, an SRT or VTT cue ending at 00:00:12 qualifies. A cue running from 00:00:11 to 00:00:13 stays out of the usual watch-along context. The end time decides.
+
 <a id="快速开始"></a>
 ## Quick start
 

@@ -40,3 +40,11 @@ A buffer reduces exposure to future dialogue. Subtitle timing errors and knowled
 ## Full Technical Dossier & Related Projects
 - [Full Machine-Readable Context (`llms-full.txt`)](llms-full.txt)
 - Author Portfolio: https://github.com/yuzhang-zhong
+
+## What the assistant has seen
+
+- [Can I ask about a scene without sharing the whole film?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#context)
+- [Does a subtitle that crosses the cutoff count?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#cutoff)
+- [How can I test the Python filter?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#test)
+- [What changes when I rewind?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#rewind)
+- [How does 1.5× playback change the estimate?](https://yuzhang-zhong.github.io/MovieCompanion.skill/#speed)
