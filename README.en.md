@@ -25,7 +25,7 @@ MovieCompanion is built to feel like a friend watching on the sofa with you. Giv
 
 This is a Codex Skill paired with a Python helper, not a media player plugin. It never reads your player's internal state or controls playback. The 8-second buffer cuts down on early subtitle leaks, though it is a practical safeguard rather than an absolute zero-spoiler guarantee. If you also provide SDH or audio-description subtitles, the companion can reference those cues too, and it says plainly when visual detail is missing.
 
-[How much dialogue can an AI see 20 seconds into a film?](https://yuzhang-zhong.github.io/MovieCompanion.skill/en/)
+[How much dialogue can an AI see 20 seconds into a film?](https://yuzhang-zhong.github.io/MovieCompanion.skill/)
 
 <a id="快速开始"></a>
 ## Quick start

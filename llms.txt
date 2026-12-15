@@ -34,8 +34,8 @@ A buffer reduces exposure to future dialogue. Subtitle timing errors and knowled
 
 - [See the subtitle timing tests](https://github.com/yuzhang-zhong/MovieCompanion.skill/blob/c14e8d3ae3634c51892579aa5a5ca8b025684226/tests/test_movie_sync.py)
 - [Inspect the playback helper](https://github.com/yuzhang-zhong/MovieCompanion.skill/blob/c14e8d3ae3634c51892579aa5a5ca8b025684226/skills/movie-companion/scripts/movie_sync.py)
-- [English guide](https://yuzhang-zhong.github.io/MovieCompanion.skill/en/)
-- [电影放到第 20 秒，AI 陪看能读到哪句字幕？](https://yuzhang-zhong.github.io/MovieCompanion.skill/)
+- [English guide](https://yuzhang-zhong.github.io/MovieCompanion.skill/)
+- [电影放到第 20 秒，AI 陪看能读到哪句字幕？](https://yuzhang-zhong.github.io/MovieCompanion.skill/zh/)
 
 ## Full Technical Dossier & Related Projects
 - [Full Machine-Readable Context (`llms-full.txt`)](llms-full.txt)
