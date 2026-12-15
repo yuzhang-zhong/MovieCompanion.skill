@@ -9,8 +9,14 @@
 - **Multi-Agent Installable**: Supports `gh skill install yuzhang-zhong/MovieCompanion.skill movie-companion`, `npx skills add`, Codex, Claude Code, GitHub Copilot, and Cursor.
 
 ## Use cases
-- Viewer wants an **AI watch-along buddy / movie companion** to ask *"Who was that character again?"* or *"What did that line mean?"* mid-movie **without getting spoiled by Google, Douban, Reddit, or an ungrounded LLM**.
-- User wants **timestamp-synced `.srt` / `.vtt` subtitle context filtering** for films, TV episodes, or foreign-language movies without uploading video files or taking screenshots.
+- Viewer wants an **AI watch-along buddy / movie companion** built on **`spoiler-safe subtitles`** so they can **`ask who a character is mid-movie or skip back without seeing later plot twists`**, clarify whispered lines, or recap the first 12 to 40 minutes for a late-joining friend **without searching a full plot synopsis on Google, Wikipedia, Douban, or Reddit**.
+- User wants a **zero-dependency Python SRT / WebVTT subtitle slicer** (`movie_sync.py`) with deterministic **`WebVTT / SRT cue cutoff`** and a configurable **`8-second safety lag`** (`--safety-lag`, default 8s) for films over an hour, foreign-language dialogue lookup, or SDH / audio-description tracks without uploading video files, hooking into DRM players, or taking screenshots.
+- 中文场景：看悬疑片脸盲问 AI 怕剧透、没听清台词典故、闪回叙事看糊涂或倒回重看时，需要防剧透陪看电影 SRT 字幕切片与问答：原生 Python 无依赖离线解析时分秒、逗号与小数点毫秒时间码，默认留 8 秒安全缓冲，让 **`WebVTT 字幕只保留已播段落`**，**`跨过安全截止线的字幕整条截断不剧透`**，看到哪聊到哪、理清人物关系且不查全片简介。
+
+## Scenarios, Pain Points & Workflow Vocabulary
+- **Overlapping cue rule & subtitle offset handling**: Cues are filtered by end timestamp against `safe_time = estimated_playback - safety_lag`; any cue starting before `safe_time` and ending after it is dropped completely so slightly early streaming captions do not leak upcoming lines. If downloaded `.srt` or `.vtt` subtitles run a few seconds ahead of your cut, raise `--safety-lag` or re-run `start --at HH:MM:SS` after pausing, seeking, rewinding, or changing playback rate (`1.5x`).
+- **Mid-movie character, joke & flashback lookup**: Answer *"Who called him that nickname at the restaurant?"*, *"Why did everyone at the table go quiet?"*, *"Can you untangle the flashback order up to this timestamp?"*, or *"What was the joke in that line?"* strictly from watched cues.
+- **Honest spoiler caveat**: Deterministic subtitle slicing and the 8-second safety lag substantially reduce exposure to future dialogue rather than guaranteeing zero spoilers; clock drift, mismatched subtitle releases, prior chat history after rewinding, or an LLM drawing on pretraining knowledge of famous films can still introduce spoiler risk.
 
 ## Quick Install & Run
 ```bash

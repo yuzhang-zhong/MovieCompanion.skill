@@ -1,6 +1,6 @@
 ---
 name: movie-companion
-description: "No-spoiler AI movie watch-along buddy / 无剧透实时陪看电影搭子 for timestamp-synced film and TV discussion. Tracks your current movie playback timestamp from SRT/VTT subtitles (plus audio-description tracks) so you can ask who a character is or what a line meant without spoiling upcoming scenes you haven't reached yet. 看电影脸盲或没听懂台词？跟着当前播放进度时间轴读字幕、陪你边看边聊且绝对不剧透（无剧透/防剧透）后面剧情的AI陪看技能。"
+description: "Spoiler-aware AI movie watch-along buddy and zero-dependency Python helper for spoiler-safe subtitles with deterministic WebVTT / SRT cue cutoff and default 8-second safety lag, so you can ask who a character is mid-movie or skip back without seeing later plot twists (reduces rather than guarantees zero spoilers, since timing drift or model pretraining memory can still leak plot details). 防剧透陪看电影搭子与原生 Python 无依赖字幕切片技能：按播放进度留 8 秒缓冲，让 SRT 与 WebVTT 字幕只保留已播段落，跨过安全截止线的字幕整条截断不剧透，方便中途问人物关系、查台词或倒回重看（大幅降低而非保证绝对零剧透）。"
 license: MIT
 ---
 
