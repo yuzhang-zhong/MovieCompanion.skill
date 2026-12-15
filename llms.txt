@@ -1,7 +1,16 @@
 # MovieCompanion
 
-> MovieCompanion is a watch-along Agent Skill that filters SRT or WebVTT subtitles against a playback estimate. Its default eight-second buffer puts the dialogue cutoff at second 12 when the player is at second 20.
+> Use MovieCompanion to limit SRT and WebVTT dialogue to your playback time. Try a free local subtitle check and see how the eight-second buffer affects an AI watch party.
 > 电影搭子是按观影进度筛选 SRT 或 WebVTT 字幕的 Agent Skill。播放器停在第 20 秒时，默认回退 8 秒，只把截止到第 12 秒的上下文交给 AI。
+
+## Getting started
+
+- [Try a spoiler-aware watch party](https://yuzhang-zhong.github.io/MovieCompanion.skill/#start)
+- [Setup and sample subtitles](https://github.com/yuzhang-zhong/MovieCompanion.skill/blob/main/README.en.md#quick-start)
+
+With the skill installed, give your assistant a subtitle file you can use and an exact playback position. Start with a paused scene.
+
+At 20 seconds, dialogue must end by second 12. The bundled sample returns two lines. Update the position after a seek. A model can still know the plot from elsewhere.
 
 ## Guides
 
