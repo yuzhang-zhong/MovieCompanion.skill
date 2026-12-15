@@ -16,13 +16,13 @@
 
 </div>
 
-一个人看电影看到一半，突然脸盲认不出角色、没听清一句对白里的典故，或者单纯想吐槽一句「这一幕太窒息了」，去搜百科容易被瞬间剧透结局，直接问 AI 又怕它顺嘴聊出后面的反转。
+一个人看电影看到一半，遇到「看悬疑片脸盲问AI怕剧透」、没听清一句对白里的典故，或者单纯想吐槽一句「这一幕太窒息了」，去搜百科容易被瞬间剧透结局，直接问 AI 又怕它顺嘴聊出后面的反转。
 
-电影搭子想做的，就是一个一起窝在沙发上的观影朋友。你把合法取得的 `.srt` 或 `.vtt` 字幕交给它，顺手报一下屏幕上的播放时间；每次聊天前，配套的本地脚本会根据经过的时间和播放倍速估算你看到哪儿了，并默认再往回留 8 秒缓冲，只把已经看过的台词递给模型，不需要你频繁截屏。
+电影搭子是一个防剧透 AI 陪看电影的观影朋友。你把合法取得的 SRT（`.srt`）或 VTT（`.vtt`）字幕交给它，顺手同步一下屏幕上的播放时间；每次聊天前，配套的本地脚本会根据经过的时间和播放倍速估算进度，按默认 8秒缓冲做字幕截断，只把已经看过的台词递给模型，不需要你频繁截屏。
 
 <a href="docs/playback-boundary.svg"><img src="docs/playback-boundary.svg" width="610" alt="字幕、播放时间与安全上下文的工作流示意图，非播放器截图" /></a>
 
-这是一个 Codex Skill 加 Python 辅助脚本，不是播放器插件。它不会读取播放器内部进度，也不会控制影片播放；8 秒缓冲能大幅降低提前泄密的风险，但无法做出绝对零剧透保证。如果字幕附带 SDH 或口述影像描述轨，它可以一并参考，缺画面证据时则会直接说不知道。
+这是一个 Codex Skill 加 Python 辅助脚本，不是播放器插件。它不会读取播放器内部进度，也不会控制影片播放；8 秒缓冲与字幕截断能大幅降低提前泄密的风险，但无法做出绝对零剧透保证。如果字幕附带 SDH 或口述影像描述轨，它可以一并参考，缺画面证据时则会直接说不知道。
 
 [电影放到第 20 秒，AI 陪看能读到哪句字幕？](https://yuzhang-zhong.github.io/MovieCompanion.skill/zh/)
 
@@ -138,6 +138,17 @@ python -m unittest discover -s tests
 - [架构与状态机](skills/movie-companion/references/architecture.md)：索引、会话与时间边界
 - [中文设计说明](搭子说明.md)
 - [核心 CLI](skills/movie-companion/scripts/movie_sync.py)：`index` / `start` / `where` / `context` / `ask` / `pause` / `close` / `status`
+
+</details>
+
+<details>
+<summary>English overview & common scenarios</summary>
+
+**MovieCompanion** (`movie-companion`) is a spoiler-aware, spoiler-free movie watch-along Codex skill and SRT / VTT / WebVTT subtitle skill that acts as an AI movie companion while you watch a film or series.
+
+- **How timestamp sync works:** Give the Python movie_sync CLI (`movie_sync.py`, Python 3 standard library only) a lawfully obtained `.srt` or `.vtt` file and your current playback timestamp. Before each reply, it slices cues strictly up to your estimated position minus a default 8-second lag (`safe_time = estimated_time - 8s`) with no screenshots or player hooks.
+- **Honest spoiler boundary:** Deterministic subtitle truncation with an 8-second lag substantially reduces accidental early dialogue leaks, though timer drift, mismatched subtitle editions, or model pretraining memory mean it cannot guarantee zero spoilers.
+- **Full English guide:** Read [README.en.md](README.en.md).
 
 </details>
 
