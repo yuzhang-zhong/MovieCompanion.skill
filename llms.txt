@@ -6,7 +6,7 @@
 ## Getting started
 
 - [Try a spoiler-aware watch party](https://yuzhang-zhong.github.io/MovieCompanion.skill/#start)
-- [Setup and sample subtitles](https://github.com/yuzhang-zhong/MovieCompanion.skill/blob/main/README.en.md#quick-start)
+- [Setup and sample subtitles](https://github.com/yuzhang-zhong/MovieCompanion.skill/blob/main/README.md#quick-start)
 
 With the skill installed, give your assistant a subtitle file you can use and an exact playback position. Start with a paused scene.
 
