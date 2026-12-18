@@ -30,7 +30,7 @@ npx skills add https://github.com/yuzhang-zhong/MovieCompanion.skill --skill mov
 ## Key Files
 - [Agent Skill Entry](skills/movie-companion/SKILL.md)
 - [Subtitle Sync CLI](skills/movie-companion/scripts/movie_sync.py)
-- [README (简体中文)](README.md) · [README (English)](README.en.md)
+- [README (English)](README.md) · [README (简体中文)](README.zh-CN.md)
 
 ## How much dialogue can an AI see 20 seconds into a film?
 
