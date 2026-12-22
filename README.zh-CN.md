@@ -1,12 +1,15 @@
 <div align="center">
 
-<img src="skills/movie-companion/references/logo.png" alt="电影搭子.skill logo" width="156" />
+<img src="skills/movie-companion/references/logo.png" alt="电影搭子.skill logo" width="96" />
 
 # 电影搭子.skill · MovieCompanion
 
 **陪你聊刚刚看见的故事，不抢先讲下一幕。**
 
 [English](README.md) · **简体中文**
+
+<p align="center"><img src="docs/no-spoiler-cutoff.zh-CN.webp" width="100%" alt="电影放到 20 分 12 秒，AI 只拿到 20 分 04 秒之前说完的三句字幕，后面的都被遮住"></p>
+<p align="center"><sub>用一小段自编字幕跑出来的截断结果。</sub></p>
 
 [![Codex Skill](https://img.shields.io/badge/Agent-Codex_Skill-2563eb)](skills/movie-companion/SKILL.md)
 [![Python](https://img.shields.io/badge/字幕工具-Python_标准库-3776AB)](skills/movie-companion/scripts/movie_sync.py)
@@ -19,8 +22,6 @@
 一个人看电影看到一半，遇到「看悬疑片脸盲问AI怕剧透」、没听清一句对白里的典故，或者单纯想吐槽一句「这一幕太窒息了」，去搜百科容易被瞬间剧透结局，直接问 AI 又怕它顺嘴聊出后面的反转。
 
 电影搭子是一个防剧透 AI 陪看电影的观影朋友。你把合法取得的 SRT（`.srt`）或 VTT（`.vtt`）字幕交给它，顺手同步一下屏幕上的播放时间；每次聊天前，配套的本地脚本会根据经过的时间和播放倍速估算进度，按默认 8秒缓冲做字幕截断，只把已经看过的台词递给模型，不需要你频繁截屏。
-
-<a href="docs/playback-boundary.svg"><img src="docs/playback-boundary.svg" width="610" alt="字幕、播放时间与安全上下文的工作流示意图，非播放器截图" /></a>
 
 这是一个 Codex Skill 加 Python 辅助脚本，不是播放器插件。它不会读取播放器内部进度，也不会控制影片播放；8 秒缓冲与字幕截断能大幅降低提前泄密的风险，但无法做出绝对零剧透保证。如果字幕附带 SDH 或口述影像描述轨，它可以一并参考，缺画面证据时则会直接说不知道。
 

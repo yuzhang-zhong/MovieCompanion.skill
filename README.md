@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="skills/movie-companion/references/logo.png" alt="MovieCompanion logo" width="156" />
+<img src="skills/movie-companion/references/logo.png" alt="MovieCompanion logo" width="96" />
 
 # MovieCompanion · 电影搭子.skill
 
@@ -8,6 +8,9 @@
 **Talk about the story you have just watched, without rushing into the next scene.**
 
 **English** · [简体中文](README.zh-CN.md)
+
+<p align="center"><img src="docs/no-spoiler-cutoff.webp" width="100%" alt="You are 20 minutes 12 seconds into a film. Your AI gets the three subtitle lines that ended before 20:04, and the later lines are blacked out"></p>
+<p align="center"><sub>The cutoff the helper computed for a short made-up subtitle file.</sub></p>
 
 [![Codex Skill](https://img.shields.io/badge/Agent-Codex_Skill-2563eb)](skills/movie-companion/SKILL.md)
 [![Python subtitle helper](https://img.shields.io/badge/Subtitle_helper-Python_stdlib-3776AB)](skills/movie-companion/scripts/movie_sync.py)
@@ -20,8 +23,6 @@
 Midway through a film, it is easy to lose track of who someone is, miss a fast idiom, or just want to react to a tense scene. Looking things up online risks spoiling the ending on sight, and asking an AI directly often invites it to mention twists you have not reached yet.
 
 MovieCompanion is built to feel like a friend watching on the sofa with you. Give it a lawfully obtained `.srt` or `.vtt` subtitle file and your current playback timestamp. Before each reply, a local helper estimates where you are based on elapsed time and playback speed, steps back 8 seconds as a safety buffer, and hands the model only the lines you have already seen, with no screenshots required.
-
-<a href="docs/playback-boundary.svg"><img src="docs/playback-boundary.svg" width="610" alt="Conceptual workflow from subtitles and playback time to safe context, not a player screenshot" /></a>
 
 This is a Codex Skill paired with a Python helper, not a media player plugin. It never reads your player's internal state or controls playback. The 8-second buffer cuts down on early subtitle leaks, though it is a practical safeguard rather than an absolute zero-spoiler guarantee. If you also provide SDH or audio-description subtitles, the companion can reference those cues too, and it says plainly when visual detail is missing.
 
