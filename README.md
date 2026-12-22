@@ -21,7 +21,9 @@ Midway through a film, it is easy to lose track of who someone is, miss a fast i
 
 MovieCompanion is built to feel like a friend watching on the sofa with you. Give it a lawfully obtained `.srt` or `.vtt` subtitle file and your current playback timestamp. Before each reply, a local helper estimates where you are based on elapsed time and playback speed, steps back 8 seconds as a safety buffer, and hands the model only the lines you have already seen, with no screenshots required.
 
-<a href="docs/playback-boundary.svg"><img src="docs/playback-boundary.svg" width="610" alt="Conceptual workflow from subtitles and playback time to safe context, not a player screenshot" /></a>
+<img src="docs/no-spoiler-cutoff.webp" width="610" alt="Twenty minutes 12 seconds into a film, the AI gets the three subtitle lines that ended before 20:04; later lines are held back to avoid spoilers" />
+
+<sub>The cutoff the helper computed for a short made-up subtitle file.</sub>
 
 This is a Codex Skill paired with a Python helper, not a media player plugin. It never reads your player's internal state or controls playback. The 8-second buffer cuts down on early subtitle leaks, though it is a practical safeguard rather than an absolute zero-spoiler guarantee. If you also provide SDH or audio-description subtitles, the companion can reference those cues too, and it says plainly when visual detail is missing.
 
@@ -78,6 +80,8 @@ The prompt keeps the original Chinese sync command. From there, ask what a line 
 
 <a id="3-播放状态变了就重新同步"></a>
 ### 3. Resynchronize when playback changes
+
+<a href="docs/playback-boundary.svg"><img src="docs/playback-boundary.svg" width="610" alt="Conceptual workflow from subtitles and playback time to safe context, not a player screenshot" /></a>
 
 | Playback action | Tell the companion |
 | --- | --- |
