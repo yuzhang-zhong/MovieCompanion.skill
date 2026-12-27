@@ -1,0 +1,46 @@
+{
+  "name": "movie-companion",
+  "version": "1.0.0",
+  "description": "Spoiler-free movie watch-along Agent Skill and zero-dependency Python SRT/VTT subtitle timestamp-sync helper with an 8-second safety buffer.",
+  "author": {
+    "name": "Yuzhang Zhong",
+    "url": "https://github.com/yuzhang-zhong"
+  },
+  "homepage": "https://github.com/yuzhang-zhong/MovieCompanion.skill",
+  "repository": "https://github.com/yuzhang-zhong/MovieCompanion.skill",
+  "license": "MIT",
+  "keywords": [
+    "codex-plugin",
+    "movie-companion",
+    "spoiler-free",
+    "subtitles",
+    "srt",
+    "webvtt",
+    "watch-along"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "MovieCompanion",
+    "shortDescription": "Spoiler-free movie watch-along buddy synced to subtitles",
+    "longDescription": "Chat about a movie or episode while you watch it. A local Python helper indexes your SRT or WebVTT subtitles, tracks your playback time, and only hands Codex the lines that ended at least 8 seconds before where you are. That keeps answers about characters and dialogue behind your current scene; timing drift or what the model already knows can still leak plot details.",
+    "developerName": "Yuzhang Zhong",
+    "category": "Entertainment",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $movie-companion with my subtitle file and current timestamp to chat about the movie without spoiling upcoming scenes."
+    ],
+    "brandColor": "#161B30",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "screenshots": [
+      "./docs/no-spoiler-cutoff.webp"
+    ],
+    "websiteURL": "https://github.com/yuzhang-zhong/MovieCompanion.skill",
+    "privacyPolicyURL": "https://github.com/yuzhang-zhong/MovieCompanion.skill/blob/main/SECURITY.md",
+    "termsOfServiceURL": "https://github.com/yuzhang-zhong/MovieCompanion.skill/blob/main/LICENSE"
+  }
+}
