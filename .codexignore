@@ -1,0 +1,21 @@
+# Viewing data and media a user may keep next to the plugin
+*.movie-index.json
+*.watch-session.json
+.movie-companion/
+*.srt
+*.vtt
+*.ass
+*.ssa
+*.mp4
+*.mkv
+*.mov
+*.avi
+!skills/*/examples/*.srt
+
+# Local secrets and caches
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.venv/
+venv/
